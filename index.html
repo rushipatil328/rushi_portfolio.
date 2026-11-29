@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student developer portfolio — engineering, Python, and software projects." />
+  <title>Rushi Mangate | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2e; --text: #edf2ff;
+      --muted: #a8b3ce; --accent: #7c9cff; --accent2: #6ee7d8;
+      --line: rgba(255,255,255,.10); --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at top right, #1c2b50 0, var(--bg) 42%);
+      color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), 92%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 800; letter-spacing: -.04em; }
+    .logo span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; color: var(--muted); font-size: .94rem; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { padding: 105px 0 85px; display: grid; grid-template-columns: 1.4fr .8fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--accent2); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: 1.05; letter-spacing: -.06em; margin: 16px 0; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 620px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; border: 1px solid var(--line); font-weight: 700; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .primary { background: var(--accent); color: #091126; border-color: transparent; }
+    .hero-card { padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(145deg, rgba(124,156,255,.13), rgba(18,26,46,.8)); box-shadow: 0 24px 70px rgba(0,0,0,.2); }
+    .profile-photo { width: 118px; height: 118px; object-fit: cover; object-position: center 35%; border-radius: 28px; border: 2px solid rgba(124,156,255,.55); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+    .avatar { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #081126; font-size: 1.8rem; font-weight: 900; }
+    .hero-card h3 { margin: 20px 0 5px; font-size: 1.35rem; }
+    .hero-card p { color: var(--muted); margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: #cbd6f3; font-size: .82rem; }
+    section { padding: 72px 0; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.04em; margin: 0 0 12px; }
+    .section-intro { color: var(--muted); max-width: 650px; margin: 0 0 30px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: rgba(18,26,46,.78); border: 1px solid var(--line); border-radius: 18px; padding: 23px; transition: transform .2s, border-color .2s; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(124,156,255,.5); }
+    .card h3 { margin: 0 0 9px; }
+    .card p { margin: 0; color: var(--muted); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .project-icon { font-size: 1.5rem; }
+    .small-link { display: inline-block; color: var(--accent2); font-weight: 700; margin-top: 17px; font-size: .9rem; }
+    .about-box { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .highlight { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; color: var(--muted); }
+    .contact { text-align: center; border: 1px solid var(--line); border-radius: 24px; padding: 45px 22px; background: linear-gradient(145deg, rgba(124,156,255,.12), rgba(18,26,46,.8)); }
+    .contact .section-intro { margin: 0 auto 25px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .hero, .about-box { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0 55px; gap: 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .navlinks a:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="logo" href="#home">RUSHI<span>MANGATE</span>.</a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow">Engineering student · Aspiring developer</div>
+        <h1>Learning today.<br /><span>Building tomorrow.</span></h1>
+        <p class="lead">I'm Rushi Mangate, an ENTC engineering student at JSPM University, Pune, exploring software development, Python, and AI/ML. I enjoy learning by building practical projects and solving problems one step at a time.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work ↗</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <img class="profile-photo" src="rushi-photo.jpg" alt="Portrait of Rushi Mangate" />
+        <h3>Student Developer</h3>
+        <p>Pune, Maharashtra, India</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Web Development</span><span class="tag">AI/ML — learning</span></div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="wrap reveal">
+        <div class="eyebrow">A little about me</div>
+        <h2 class="section-title">Curious mind. Consistent progress.</h2>
+        <div class="about-box">
+          <p class="section-intro">I'm currently pursuing B.Tech in Electronics & Telecommunication Engineering. Alongside my core engineering subjects, I'm developing my coding skills and working toward a career in technology.</p>
+          <p class="highlight">My goal is to turn what I learn into useful projects, collaborate with other learners, and prepare for internships and future opportunities in software and AI.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap reveal">
+        <div class="eyebrow">My toolkit</div>
+        <h2 class="section-title">Skills & learning</h2>
+        <p class="section-intro">A growing toolkit. I'll keep adding skills as I practice and build.</p>
+        <div class="grid">
+          <article class="card"><h3>💻 Programming</h3><p>Python fundamentals, problem-solving, conditional statements, loops, lists, and tuples.</p></article>
+          <article class="card"><h3>🌐 Web</h3><p>Learning HTML, CSS, responsive layouts, and JavaScript for interactive websites.</p></article>
+          <article class="card"><h3>🧠 Exploring</h3><p>AI/ML concepts, Git, GitHub, project building, and software development workflows.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap reveal">
+        <div class="eyebrow">Things I've built / am building</div>
+        <h2 class="section-title">Featured projects</h2>
+        <p class="section-intro">Replace these starter cards with your finished projects and links. Be honest about what is completed and what is in progress.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="project-top"><span class="project-icon">🐍</span><span class="tag">Python</span></div>
+            <h3>Python Practice Programs</h3><p>A collection of beginner programs covering input/output, conditions, loops, and data structures.</p>
+            <a class="small-link" href="https://github.com/" target="_blank" rel="noreferrer">Add GitHub repository ↗</a>
+          </article>
+          <article class="card">
+            <div class="project-top"><span class="project-icon">🖥️</span><span class="tag">Web</span></div>
+            <h3>Personal Portfolio</h3><p>This responsive portfolio website, created to introduce me and showcase my learning journey.</p>
+            <a class="small-link" href="#contact">View contact details ↗</a>
+          </article>
+          <article class="card">
+            <div class="project-top"><span class="project-icon">📊</span><span class="tag">Coming next</span></div>
+            <h3>Python GUI Mini Project</h3><p>A planned interactive application with a simple interface, buttons, and visual output.</p>
+            <span class="small-link">In progress</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap reveal">
+        <div class="eyebrow">Education</div>
+        <h2 class="section-title">My academic journey</h2>
+        <div class="card">
+          <h3>B.Tech — Electronics & Telecommunication Engineering</h3>
+          <p>JSPM University, Pune · First year</p>
+          <div class="tags"><span class="tag">Engineering</span><span class="tag">Technology</span><span class="tag">Learning & building</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap reveal">
+        <div class="contact">
+          <div class="eyebrow">Let's connect</div>
+          <h2 class="section-title">Have an idea or opportunity?</h2>
+          <p class="section-intro">I'm open to connecting with fellow students, developers, and people working on interesting projects.</p>
+          <div class="actions" style="justify-content:center">
+            <a class="btn primary" href="mailto:rushimangate328@gmail.com">Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/rushi-mangate-a92b07398/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Rushi Mangate. Built with curiosity.</span><a href="#home">Back to top ↑</a></div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
